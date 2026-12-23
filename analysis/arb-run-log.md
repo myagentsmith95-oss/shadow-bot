@@ -17,3 +17,12 @@
 - Local dry run at `2026-12-23T19:29:15Z`: `10/10` pools read, 3 pairs evaluated, 2 pairs above 5 bps marginal threshold, max marginal spread ~`16.7 bps` on `WHYPE/USDC`, 16 exact quotes OK, **0 positive-profit opportunities** in that scan.
 - Poll interval: 10s; rate limit 15 RPS burst 5; quote evaluation limited to best buy/sell venue per pair and 4 sizes to stay within Chainstack free quota (~3M requests/month).
 - Next: push branch, build `Dockerfile.arb`, deploy second Northflank service, monitor `ARB_SUMMARY`/`arb_opportunities`.
+
+## 2026-12-23 19:33 UTC — Deployed on Northflank
+
+- Service `hyperevm-arb-scanner` created in project `hyperevm-shadow` from `myagentsmith95-oss/shadow-bot`, branch `feat/hyperevm-arb-scanner`, Dockerfile `/Dockerfile.arb`.
+- Runtime plan `nf-compute-10` (0.1 vCPU / 256 MB), build plan `nf-compute-400-16`; private health port `3000`, readiness `/health` initialDelay 90 s, timeout 10 s, failureThreshold 5.
+- Secret group `hyperevm-arb-secrets` restricted to this service contains `RPC_URL_999` (Chainstack) and `DATABASE_URL` (same project Postgres). Same Postgres now has `shadow_events` (3 rows) and `arb_opportunities` (0 rows at verification).
+- Build `fast-creation-3338` for commit `283ab27` SUCCESS; deployment COMPLETED at `2026-12-23T19:33:38Z`; container `hyperevm-arb-scanner-57c696cdd-q9zft` RUNNING with 0 restarts; readiness probe HTTP 200.
+- Scanner live behavior: 12 scans by 19:34 UTC; 10/10 pools read per scan; 1–2 pairs above 5 bps marginal threshold per scan; max marginal spread ~12–14 bps (UBTC/USDC, WHYPE/USDC); exact quote rounds show 0 gross-positive opportunities so far (round-trip fees/slippage consume the spread). `ARB_SUMMARY`/`ARB_EVENT` logging active; DB sink ready.
+- Safety: read-only scanner; no private key/executor used; no new live transactions.
