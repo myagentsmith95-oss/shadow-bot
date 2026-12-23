@@ -53,6 +53,7 @@ export function getSecrets(chainId: number, chain?: Chain) {
   };
 }
 
+export * from "./arb";
 export * from "./chains";
 export {
   chainConfigs,
