@@ -26,3 +26,14 @@
 - Build `fast-creation-3338` for commit `283ab27` SUCCESS; deployment COMPLETED at `2026-12-23T19:33:38Z`; container `hyperevm-arb-scanner-57c696cdd-q9zft` RUNNING with 0 restarts; readiness probe HTTP 200.
 - Scanner live behavior: 12 scans by 19:34 UTC; 10/10 pools read per scan; 1–2 pairs above 5 bps marginal threshold per scan; max marginal spread ~12–14 bps (UBTC/USDC, WHYPE/USDC); exact quote rounds show 0 gross-positive opportunities so far (round-trip fees/slippage consume the spread). `ARB_SUMMARY`/`ARB_EVENT` logging active; DB sink ready.
 - Safety: read-only scanner; no private key/executor used; no new live transactions.
+
+## 2026-12-24 08:12 UTC — Day 1 daily check
+
+- **Service:** `hyperevm-arb-scanner` deployment COMPLETED on commit `6e11ac7`; container `hyperevm-arb-scanner-5c7bf745fb-cxbnq` RUNNING, `restartCount=0`, readiness `/health` HTTP 200.
+- **Scanner liveness:** logs show `4524` scans completed by `08:11:27Z`; every scan reads `10/10` pools (`poolsFailed=0`), `quotesFailed=0`; pairs above 5 bps threshold: 2 per summary; max marginal spread observed ~`10.9–18.9 bps` over the day.
+- **Postgres `arb_opportunities`:** **3 profitable rows**, all at `2026-12-24T05:31:13Z` on `WHYPE/USDC`, buy `Nest` → sell `Project X`:
+  - size `$100`: gross `0.036127 USDC`, net `0.017570 USDC`
+  - size `$500`: gross `0.166159 USDC`, net `0.147602 USDC`
+  - size `$2,000`: gross `0.447554 USDC`, net `0.428997 USDC`
+- **Interpretation:** first real executable-quote opportunity confirmed, but it was a single 10-second observation window across three sizes; frequency is still too low to justify a live executor. Continue read-only collection, watch for repeat opportunities/cascades, and keep shadow service untouched.
+- **Safety:** scanner is read-only; no new live sends (shadow nonce 0, deployer nonce 2).

@@ -41,3 +41,10 @@ All timestamps are UTC unless noted.
 - **Zero-balance guarantee:** shadow address `0x06D8a99D7b07346d10EDC22012225ccFa731C9e6` nonce = 0, balance = 0 wei; deployer `0xfE47795C170d4A6DCdF0ba4A6ef4972e2a9294F4` nonce = 2 (two executor deploys), remaining ~0.0279 HYPE.
 - **Nominal run window:** `2026-12-23T18:39:03Z` → `2027-01-06T18:39:03Z` (14 days). Daily checks: service health, latest `shadow_events.ts`, zero shadow-address tx count.
 - **Known limitations:** `api.liqd.ag` is NXDOMAIN so LiquidSwap venue is unavailable; the three current liquidatable positions are tiny dust amounts (seized 0–6.6e9 units, repaid 2–877 micro-units) and revert in simulation due rounding/slippage; this does not affect the ≥$50-bonus gate events but should be kept in mind for interpretation.
+
+## 2026-12-24 08:12 UTC — Day 1 daily check
+
+- **Service:** `hyperevm-shadow-bot` deployment COMPLETED; container `hyperevm-shadow-bot-8544df6796-hrckr` RUNNING, `restartCount=0`, readiness probe `/health` HTTP 200. Head watcher connected on both WS sources; no RPC error flood in current container.
+- **Postgres `shadow_events`:** 42 rows total; latest `ts=2026-12-24T07:39:00.206Z` (block `54738055`, ~33 min before check); 14 events per each of 3 markets (`0xe7aa0468…`, `0x45af9c72…`, `0x707dddc2…`); `sim_ok=0`, `est_bonus_usd >= 50 = 0`. Events recur roughly hourly from the same dust positions due 1h cooldown; no real ≥$50-bonus liquidation event yet.
+- **Safety:** shadow address nonce = `0`, balance = `0 wei`; deployer nonce = `2`, balance ~`0.0279 HYPE`.
+- **Alert status:** no zero-event alert (latest event ~33 min old at check time). No action needed; continue run.
